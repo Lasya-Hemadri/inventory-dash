@@ -1,13 +1,12 @@
-import { TableDemo } from '@/components/admin/Products/Table'
-import React from 'react'
+import { ProductListTable } from "@/components/admin/Products/Table";
+import React from "react";
 
 const page = () => {
   return (
     <div>
-  <TableDemo />
+      <ProductListTable />
     </div>
-  )
-}
+  );
+};
 
-export default page
-
+export default page;

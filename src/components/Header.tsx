@@ -1,4 +1,4 @@
-import { Bell, DatabaseZap, Globe, Mail, Maximize2, Plus, Search } from "lucide-react";
+import { Bell, DatabaseZap, Mail, Plus, Search } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -6,11 +6,8 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-
 import {
   Dialog,
   DialogContent,
@@ -22,75 +19,69 @@ import {
 import { Label } from "./ui/label";
 
 type DashboardHeaderProps = {
-  heading: string;
+  heading?: string;
   text?: string;
   children?: React.ReactNode;
-}
+};
 
-export default function Header({ children }: DashboardHeaderProps) {
+export default function Header({
+  heading = "InventoryDash",
+  text,
+  children,
+}: DashboardHeaderProps) {
   return (
-    <div className="flex items-center justify-between px-2 py-4 border-b-2">
-      <div className="flex pb-2 pt-2 px-4 text-xl font-semibold">
-        <DatabaseZap />
-        <span className="ml-2">InventoryDash</span>
-      </div>
-      <div className="flex justify-between w-full pl-24">
-        <div className="flex items-center relative w-full max-w-md">
-          <span className="absolute left-4">
-            <Search className="text-gray-400 " size={15} />
-          </span>
-          <Input type="search" placeholder="Search here..." className="pl-12" />
+    <header className="flex flex-col border-b bg-white">
+      <div className="flex items-center justify-between px-4 py-3 gap-4">
+        <div className="flex items-center gap-2">
+          <DatabaseZap className="text-slate-900" />
+          <div className="flex flex-col">
+            <span className="text-lg font-semibold leading-tight">
+              {heading}
+            </span>
+            {text && <span className="text-xs text-slate-500">{text}</span>}
+          </div>
         </div>
 
-        <div className="flex items-center space-x-4 pr-4">
-          <DropdownMenu>
-            <DropdownMenuTrigger>Language</DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem>English</DropdownMenuItem>
-              <DropdownMenuItem>German</DropdownMenuItem>
-              <DropdownMenuItem>Japanese</DropdownMenuItem>
-              <DropdownMenuItem>Spanish</DropdownMenuItem>
-              <DropdownMenuItem>French</DropdownMenuItem>
-              <DropdownMenuItem>Italian</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <div>
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button variant="outline" className="flex">
-                  <Plus className="text-gray-400 pr-2" size={20} /> New Order
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-[425px]">
-                <DialogHeader>
-                  <DialogTitle>New Order</DialogTitle>
-                </DialogHeader>
-                <div className="grid gap-4 py-4">
-                  <Label htmlFor="username">Email</Label>
-                  <div className="grid grid-cols-2 items-center">
-                    <Input
-                      id="username"
-                      className="col-span-3"
-                      placeholder="Enter Name or Email"
-                    />
-                  </div>
-                </div>
-                <DialogFooter className="flex items-center">
-                  <Button type="button">Cancel</Button>
-                  <Button type="submit">Create</Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
+        <div className="flex items-center justify-between gap-4 flex-1 max-w-4xl">
+          <div className="flex items-center relative w-full max-w-md">
+            <span className="absolute left-3">
+              <Search className="text-gray-400" size={15} />
+            </span>
+            <Input
+              type="search"
+              placeholder="Search here..."
+              className="pl-9 text-xs"
+            />
           </div>
-          <Mail className="text-gray-600" size={20} />         
-          <Bell className="text-gray-600" size={20} />
-          <Avatar>
-            <AvatarImage src="https://github.com/shadcn.png" />
-            <AvatarFallback>CN</AvatarFallback>
-          </Avatar>
+
+          <div className="flex items-center gap-4">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="text-xs">
+                  Language
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem>English</DropdownMenuItem>
+                <DropdownMenuItem>German</DropdownMenuItem>
+                <DropdownMenuItem>Japanese</DropdownMenuItem>
+                <DropdownMenuItem>Spanish</DropdownMenuItem>
+                <DropdownMenuItem>French</DropdownMenuItem>
+                <DropdownMenuItem>Italian</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <Mail className="text-gray-600" size={20} />
+            <Bell className="text-gray-600" size={20} />
+            <Avatar className="h-8 w-8">
+              <AvatarImage src="https://github.com/shadcn.png" />
+              <AvatarFallback>LV</AvatarFallback>
+            </Avatar>
+          </div>
         </div>
       </div>
-      {children}
-    </div>
+
+      {children && <div className="px-4 pb-2">{children}</div>}
+    </header>
   );
 }

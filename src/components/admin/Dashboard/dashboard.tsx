@@ -1,309 +1,200 @@
-import React from 'react'
-import { Card } from '../../ui/card'
-import { Progress } from '../../ui/progress'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import TinyLineCharts from '@/components/Charts/TinyLineCharts'
-import BarComponent from '@/components/Charts/BarChart'
+import React from "react";
+import { Card } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import TinyLineCharts from "@/components/Charts/TinyLineCharts";
+import BarComponent from "@/components/Charts/BarChart";
 
-const Dashboard = () => {
-    return (
-        <div className='h-[250vh]'>
-            <div className='flex flex-row pt-10 pl-8 space-x-7'>
-                <span className='w-[29vw]'>
-                    <p className='text-gray-600 text-2xl'> Hi Graham, Good Morning</p>
-                    <p className='pt-5'>Your dashboard gives you views of key performance or business process.</p>
-                </span>
-                <Card className='w-[15vw] h-[20vh]'>
-                    <div className='flex space-x-4 pt-7'>
-                        <div className='pl-5'>
-                            <div className='h-[10vh] w-[5vw] bg-blue-200'>
-                                <img
-                                    src='https://github.com/shadcn.png' height={70} width={70}
-                                    alt='image'
-                                    className='pl-2 pt-1'
-                                />
-                            </div>
-                        </div>
-                        <div className='flex flex-col'>
-                            <p>Total Sales</p>
-                            <p className='text-2xl pt-2'>31.50</p>
-                        </div>
-                    </div>
-                    <div className='pt-4 pl-5'>
-                        <Progress className='h-2 w-[12vw]' value={83} />
-                    </div>
-                </Card>
+export default function Dashboard() {
+  return (
+    <div className="p-8 space-y-10">
+      {/* Greeting */}
+      <div>
+        <p className="text-gray-600 text-2xl font-medium">
+          Hi Graham, Good Morning
+        </p>
+        <p className="text-gray-500 mt-2">
+          Your dashboard gives you views of key performance or business
+          processes.
+        </p>
+      </div>
 
-                <Card className='w-[15vw] h-[20vh]'>
-                    <div className='flex space-x-4 pt-7'>
-                        <div className='pl-5'>
-                            <div className='h-[10vh] w-[5vw] bg-pink-300'>
-                                <img
-                                    src='https://github.com/shadcn.png' height={70} width={70}
-                                    alt='image'
-                                    className='pl-2 pt-1'
-                                />
-                            </div>
-                        </div>
-                        <div className='flex flex-col'>
-                            <p>Total Cost</p>
-                            <p className='text-2xl pt-2'>$ 4598</p>
-                        </div>
-                    </div>
-                    <div className='pt-4 pl-5'>
-                        <Progress className='h-2 w-[12vw]' value={73} />
-                    </div>
-                </Card>
+      {/* KPI CARDS */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Total Sales */}
+        <KPICard
+          title="Total Sales"
+          value="31.50"
+          percent={83}
+          bgColor="bg-blue-200"
+        />
 
-                <Card className='w-[15vw] h-[20vh]'>
-                    <div className='flex space-x-4 pt-7'>
-                        <div className='pl-5'>
-                            <div className='h-[10vh] w-[5vw] bg-green-200'>
-                                <img
-                                    src='https://github.com/shadcn.png' height={70} width={70}
-                                    alt='image'
-                                    className='pl-2 pt-1'
-                                />
-                            </div>
-                        </div>
-                        <div className='flex flex-col'>
-                            <p>Product Sold</p>
-                            <p className='text-2xl pt-2'>4589 M</p>
-                        </div>
-                    </div>
-                    <div className='pt-4 pl-5'>
-                        <Progress className='h-2 w-[12vw]' value={75} />
-                    </div>
-                </Card>
-            </div>
+        {/* Total Cost */}
+        <KPICard
+          title="Total Cost"
+          value="$ 4598"
+          percent={73}
+          bgColor="bg-pink-300"
+        />
 
-            <div className='flex flex-row pt-10 pl-8 space-x-7'>
-                <Card className='w-[39vw] h-[70vh]'>
-                    <div className='box-border flex border-b-2 h-[10vh] pt-5 pl-5'>
-                        Overview
-                        <div className='pl-[24vw]'>
-                            <Select>
-                                <SelectTrigger id="Product">
-                                    <SelectValue placeholder="This Month" />
-                                </SelectTrigger>
-                                <SelectContent position="popper">
-                                    <SelectItem value="next">Year</SelectItem>
-                                    <SelectItem value="sveltekit">Month</SelectItem>
-                                    <SelectItem value="astro">Week</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                    </div>
-                </Card>
+        {/* Product Sold */}
+        <KPICard
+          title="Product Sold"
+          value="4589 M"
+          percent={75}
+          bgColor="bg-green-200"
+        />
+      </div>
 
-                <Card className='w-[39vw] h-[70vh]'>
-                    <div className='w-[39vw] box-border flex border-b-2 h-[10vh] pt-5 pl-5'>
-                        Revenue Vs Cost
-                        <div className='pl-[20vw]'>
-                            <Select>
-                                <SelectTrigger id="Product">
-                                    <SelectValue placeholder="This Month" />
-                                </SelectTrigger>
-                                <SelectContent position="popper">
-                                    <SelectItem value="next">Year</SelectItem>
-                                    <SelectItem value="sveltekit">Month</SelectItem>
-                                    <SelectItem value="astro">Week</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                    </div>
-                    <BarComponent />
-                </Card>
-            </div>
+      {/* Overview + Revenue vs Cost */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card className="p-4">
+          <HeaderWithSelect title="Overview" />
+          <div className="mt-4">{/* Add your chart here */}</div>
+        </Card>
 
-            <div className='flex flex-row pt-10 pl-8 space-x-7'>
-                <Card className='w-[54vw] h-[65vh]'>
-                    <div className='box-border flex border-b-2 h-[10vh] pt-5 pl-5'>
-                        Top Products
-                        <div className='pl-[36vw]'>
-                            <Select>
-                                <SelectTrigger id="Product">
-                                    <SelectValue placeholder="This Month" />
-                                </SelectTrigger>
-                                <SelectContent position="popper">
-                                    <SelectItem value="next">Year</SelectItem>
-                                    <SelectItem value="sveltekit">Month</SelectItem>
-                                    <SelectItem value="astro">Week</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                    </div>
-                    <div className='flex flex-row pt-7 space-x-8'>
-                        <div className='pl-7'>
-                            <Card className='w-[15vw] h-[47vh]'>
-                                <div className='flex space-x-4 pt-7'>
-                                    <div className='flex flex-col pl-5 space-y-3'>
-                                        <div className='h-[25vh] w-[12vw] bg-green-200'>
-                                            <img
-                                                src='https://github.com/shadcn.png' height={120} width={170}
-                                                alt='image'
-                                                className='pl-3 pt-2'
-                                            />
-                                        </div>
-                                        <p className='text-2xl'>Product Sold</p>
-                                        <p>458 items</p>
-                                    </div>
-                                </div>
-                            </Card>
-                        </div>
+        <Card className="p-4">
+          <HeaderWithSelect title="Revenue vs Cost" />
+          <BarComponent />
+        </Card>
+      </div>
 
-                        <Card className='w-[15vw] h-[47vh]'>
-                            <div className='flex space-x-4 pt-7'>
-                                <div className='flex flex-col pl-5 space-y-3'>
-                                    <div className='h-[25vh] w-[12vw] bg-green-200'>
-                                        <img
-                                            src='https://github.com/shadcn.png' height={120} width={170}
-                                            alt='image'
-                                            className='pl-3 pt-2'
-                                        />
-                                    </div>
-                                    <p className='text-2xl'>Product Sold</p>
-                                    <p>458 items</p>
-                                </div>
-                            </div>
-                        </Card>
+      {/* Top Products + Best Items */}
+      <div className="grid grid-cols-1 xl:grid-cols-[2fr,1fr] gap-6">
+        {/* Top Products */}
+        <Card className="p-4">
+          <HeaderWithSelect title="Top Products" />
 
-                        <Card className='w-[15vw] h-[47vh]'>
-                            <div className='flex space-x-4 pt-7'>
-                                <div className='flex flex-col pl-5 space-y-3'>
-                                    <div className='h-[25vh] w-[12vw] bg-green-200'>
-                                        <img
-                                            src='https://github.com/shadcn.png' height={120} width={170}
-                                            alt='image'
-                                            className='pl-3 pt-2'
-                                        />
-                                    </div>
-                                    <p className='text-2xl'>Product Sold</p>
-                                    <p>458 items</p>
-                                </div>
-                            </div>
-                        </Card>
-                    </div>
-                </Card>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-6">
+            <ProductStatCard />
+            <ProductStatCard />
+            <ProductStatCard />
+          </div>
+        </Card>
 
-                <div>
-                    <p className='text-2xl'>
-                        Best Item All Time
-                    </p>
-                    <div className='pt-10'>
-                        <Card className='w-[24vw] h-[25vh]'>
-                            <div className='flex space-x-4 pt-7'>
-                                <div className='pl-5'>
-                                    <div className='h-[17vh] w-[8vw] bg-pink-300'>
-                                        <img
-                                            src='https://github.com/shadcn.png' height={100} width={100}
-                                            alt='image'
-                                            className='pl-4 pt-3'
-                                        />
-                                    </div>
-                                </div>
-                                <div className='flex flex-col space-y-4'>
-                                    <p className='text-xl text-gray-500'>Coffee Beans Packet</p>
-                                    <p>Total Sell : 45897</p>
-                                    <p>Total Earned : $45,89 M</p>
-                                </div>
-                            </div>
-                        </Card>
-                    </div>
-                    <div className='pt-8'>
-                        <Card className='w-[24vw] h-[25vh]'>
-                            <div className='flex space-x-4 pt-7'>
-                                <div className='pl-5'>
-                                    <div className='h-[17vh] w-[8vw] bg-violet-200'>
-                                        <img
-                                            src='https://github.com/shadcn.png' height={100} width={100}
-                                            alt='image'
-                                            className='pl-4 pt-3'
-                                        />
-                                    </div>
-                                </div>
-                                <div className='flex flex-col space-y-4'>
-                                    <p className='text-xl text-gray-500'>Bottle Cup Set</p>
-                                    <p>Total Sell : 44359</p>
-                                    <p>Total Earned : $45,50 M</p>
-                                </div>
-                            </div>
-                        </Card>
-                    </div>
-                </div>
-            </div>
+        {/* Best Item All Time */}
+        <div className="space-y-6">
+          <h2 className="text-2xl font-medium">Best Item All Time</h2>
 
-            <div className='flex flex-row pt-10 pl-8 space-x-7'>
-                <div>
-                    <Card className='w-[24vw] h-[30vh]'>
-                        <div className='flex h-[10vh] pt-3 pl-5'>
-                            <div className='flex flex-col'>
-                                <p>Expenses</p>
-                                <p>$ 45,8956 K</p>
-                            </div>
-                            <div className='pl-[7vw]'>
-                                <Select>
-                                    <SelectTrigger id="Product">
-                                        <SelectValue placeholder="This Month" />
-                                    </SelectTrigger>
-                                    <SelectContent position="popper">
-                                        <SelectItem value="next">Year</SelectItem>
-                                        <SelectItem value="sveltekit">Month</SelectItem>
-                                        <SelectItem value="astro">Week</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                        </div>
-                        <TinyLineCharts />
-                    </Card>
+          <BestItemCard
+            title="Coffee Beans Packet"
+            sold="45,897"
+            earned="$45.89 M"
+            color="bg-pink-300"
+          />
 
-                    <div className='pt-8'>
-                        <Card className='w-[24vw] h-[30vh]'>
-                            <div className='flex h-[10vh] pt-3 pl-5'>
-                                <div className='flex flex-col'>
-                                    <p>Expenses</p>
-                                    <p>$ 45,8956 K</p>
-                                </div>
-                                <div className='pl-[7vw]'>
-                                    <Select>
-                                        <SelectTrigger id="Product">
-                                            <SelectValue placeholder="This Month" />
-                                        </SelectTrigger>
-                                        <SelectContent position="popper">
-                                            <SelectItem value="next">Year</SelectItem>
-                                            <SelectItem value="sveltekit">Month</SelectItem>
-                                            <SelectItem value="astro">Week</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-                            </div>
-                            <TinyLineCharts />
-                        </Card>
-                    </div>
-                </div>
-
-                <Card className='w-[54vw] h-[65vh]'>
-                    <div className='box-border flex border-b-2 h-[10vh] pt-5 pl-5'>
-                        Top Products
-                        <div className='pl-[36vw]'>
-                            <Select>
-                                <SelectTrigger id="Product">
-                                    <SelectValue placeholder="This Month" />
-                                </SelectTrigger>
-                                <SelectContent position="popper">
-                                    <SelectItem value="next">Year</SelectItem>
-                                    <SelectItem value="sveltekit">Month</SelectItem>
-                                    <SelectItem value="astro">Week</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                    </div>
-                    {/* <TinyLineCharts /> */}
-                </Card>
-            </div>
-
+          <BestItemCard
+            title="Bottle Cup Set"
+            sold="44,359"
+            earned="$45.50 M"
+            color="bg-violet-200"
+          />
         </div>
-    )
+      </div>
+
+      {/* Expenses + Another chart */}
+      <div className="grid grid-cols-1 xl:grid-cols-[1fr,2fr] gap-6">
+        <div className="space-y-6">
+          <Card className="p-4">
+            <HeaderWithSelect title="Expenses" />
+            <TinyLineCharts />
+          </Card>
+
+          <Card className="p-4">
+            <HeaderWithSelect title="Expenses" />
+            <TinyLineCharts />
+          </Card>
+        </div>
+
+        <Card className="p-4">
+          <HeaderWithSelect title="Top Products" />
+          {/* Add a chart or table here */}
+        </Card>
+      </div>
+    </div>
+  );
 }
 
-export default Dashboard
+function KPICard({ title, value, percent, bgColor }: any) {
+  return (
+    <Card className="p-4 flex items-center gap-4 h-36">
+      <div
+        className={`h-20 w-20 rounded-md ${bgColor} flex items-center justify-center`}
+      >
+        <img
+          src="https://github.com/shadcn.png"
+          className="h-14 w-14 rounded-md object-cover"
+          alt="icon"
+        />
+      </div>
+
+      <div className="flex flex-col">
+        <p className="text-sm text-gray-500">{title}</p>
+        <p className="text-2xl font-semibold">{value}</p>
+        <Progress value={percent} className="h-2 mt-2" />
+      </div>
+    </Card>
+  );
+}
+
+function HeaderWithSelect({ title }: { title: string }) {
+  return (
+    <div className="flex items-center justify-between border-b pb-3">
+      <p className="text-lg font-medium">{title}</p>
+      <Select>
+        <SelectTrigger className="w-32 text-sm">
+          <SelectValue placeholder="This Month" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="year">Year</SelectItem>
+          <SelectItem value="month">Month</SelectItem>
+          <SelectItem value="week">Week</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
+function ProductStatCard() {
+  return (
+    <Card className="p-4 flex flex-col gap-4">
+      <div className="h-36 w-full bg-green-200 rounded-md flex items-center justify-center">
+        <img
+          src="https://github.com/shadcn.png"
+          className="h-28 w-28 object-cover"
+          alt="Top Product"
+        />
+      </div>
+      <p className="text-xl font-medium">Product Sold</p>
+      <p className="text-gray-500">458 items</p>
+    </Card>
+  );
+}
+
+function BestItemCard({ title, sold, earned, color }: any) {
+  return (
+    <Card className="p-4 flex items-center gap-4">
+      <div
+        className={`h-24 w-24 ${color} rounded-md flex items-center justify-center`}
+      >
+        <img
+          src="https://github.com/shadcn.png"
+          className="h-16 w-16 object-cover"
+          alt="best item"
+        />
+      </div>
+
+      <div className="flex flex-col space-y-1">
+        <p className="text-gray-600 font-medium text-lg">{title}</p>
+        <p className="text-sm text-gray-500">Total Sold: {sold}</p>
+        <p className="text-sm text-gray-500">Total Earned: {earned}</p>
+      </div>
+    </Card>
+  );
+}

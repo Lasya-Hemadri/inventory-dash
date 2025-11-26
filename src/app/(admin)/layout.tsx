@@ -8,22 +8,30 @@ interface DashboardLayoutProps {
   children: React.ReactNode;
 }
 
-const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col w-full">
-      <div className="fixed w-full z-40 drop-shadow-md bg-white">
-        <Header heading="" />
-      </div>
-      <div className="flex flex-1 pt-[5rem] w-full">
-        <div className="fixed top-[5rem] h-[calc(100vh-5rem)] overflow-y-auto w-[15rem] bg-white text-black drop-shadow-md z-30">
-          <Sidebar />
-        </div>
-        <div className="flex-1 ml-[15rem] overflow-y-auto overflow-x-hidden max-w-[calc(100%-15rem)] max-h-[calc(100vh-5rem)] z-30">
+    <div
+      className={`min-h-screen flex flex-col w-full bg-slate-50 ${inter.className}`}
+    >
+      {/* Header */}
+      <header className="sticky top-0 z-40 w-full drop-shadow-md bg-white">
+        <Header heading="InventoryDash" />
+      </header>
+
+      {/* Main area */}
+      <div className="flex flex-1 w-full">
+        {/* Sidebar */}
+        <aside className="hidden md:block w-[15rem] border-r bg-white text-black drop-shadow-md">
+          <div className="h-[calc(100vh-4rem)] overflow-y-auto">
+            <Sidebar />
+          </div>
+        </aside>
+
+        {/* Content */}
+        <main className="flex-1 overflow-y-auto overflow-x-hidden p-4">
           {children}
-        </div>
+        </main>
       </div>
     </div>
   );
-};
-
-export default DashboardLayout;
+}

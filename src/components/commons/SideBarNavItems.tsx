@@ -1,18 +1,18 @@
 import {
-  BadgeIndianRupee,
-  BookUser,
   Box,
   Boxes,
   CirclePlus,
   ClipboardList,
   ClipboardMinus,
   Database,
-  Eye,
-  FilePlus,
   ScrollText,
   ShoppingCart,
   TicketPercent,
-  Undo2,
+  BookUser,
+  Package,
+  Eye,
+  Upload,
+  Download,
 } from "lucide-react";
 
 type SideBarNavItemsProps = {
@@ -23,66 +23,47 @@ type SideBarNavItemsProps = {
 };
 
 const SideBarNavItems: SideBarNavItemsProps[] = [
-  { name: "Dashboards", path: "/dashboard", icon: <Box /> },
+  { name: "Dashboard", path: "/dashboard", icon: <Box /> },
+
   {
     name: "Products",
     path: " ",
     icon: <ShoppingCart />,
     subItems: [
-      { name: "List Products", path: "/products/view", icon: <Eye /> },
-      { name: "Add Product", path: "/products/add", icon: <CirclePlus /> },
+      {
+        name: "Products List",
+        path: "/products/view",
+        icon: <ClipboardList />,
+      },
+      { name: "Add Products", path: "/products/add", icon: <ClipboardList /> },
     ],
   },
   {
-    name: "Categories",
-    path: " ",
-    icon: <Boxes />,
+    name: "Stock",
+    path: "",
+    icon: <Package />,
     subItems: [
-      { name: "List Category", path: "/categories/list-categories", icon: <ScrollText /> },
-      { name: "Add Category", path: "/categories/add-categories", icon: <FilePlus /> },
+      { name: "Stock Overview", path: "/stock", icon: <Eye /> },
+
+      { name: "Inward List", path: "/stock/inward", icon: <Upload /> },
+
+      { name: "Outward List", path: "/stock/outward", icon: <Download /> },
     ],
   },
+
   {
-    name: "Sale",
-    path: " ",
-    icon: <BadgeIndianRupee />,
-    subItems: [
-      { name: "List Sale", path: "/sales/list-sales", icon: <ScrollText /> },
-      { name: "Add Sale", path: "/sales/add-sales", icon: <FilePlus /> },
-    ],
-  },
-  {
-    name: "Purchases",
-    path: " ",
-    icon: <TicketPercent />,
-    subItems: [
-      { name: "List Purchase", path: "/purchases/list-purchases", icon: <ScrollText /> },
-      { name: "Add Purchase", path: "/purchases/add-purchases", icon: <FilePlus /> },
-    ],
-  },
-  {
-    name: "Returns",
-    path: " ",
-    icon: <Undo2 />,
-    subItems: [
-      { name: "List Return", path: "/returns/list-returns", icon: <ScrollText /> },
-      { name: "Add Return", path: "/returns/add-returns", icon: <FilePlus /> },
-    ],
-  },
-  {
-    name: "People",
+    name: "Suppliers & POs",
     path: " ",
     icon: <BookUser />,
     subItems: [
-      { name: "Customers", path: "/people/customer", icon: <ScrollText /> },
-      { name: "Add Customers",path: "/people/add-customer", icon: <FilePlus /> },
-      { name: "Users", path: "/people/user", icon: <ScrollText /> },
-      { name: "Add Users", path: "/people/add-user", icon: <FilePlus /> },
-      { name: "Suppliers", path: "/people/suppliers", icon: <ScrollText /> },
-      { name: "Add Suppliers", path: "/people/add-suppliers", icon: <FilePlus /> },
+      { name: "Suppliers", path: "/suppliers", icon: <ScrollText /> },
+      {
+        name: "Purchase Orders",
+        path: "/purchase-orders",
+        icon: <TicketPercent />,
+      },
     ],
   },
-  { name: "Reports", path: "/dashboard", icon: <Box /> },
 ];
 
 export default SideBarNavItems;
